@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Свинка</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#121316;color:#f1f3f4;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:420px;min-height:100vh;background:#1e1f22;display:flex;flex-direction:column}
+.scr{display:none;flex-direction:column;flex:1}.scr.act{display:flex}
+.cov{background:linear-gradient(180deg,#f8e8ec,#f3d7df);color:#2b2124;justify-content:center;align-items:center;padding:32px 24px;text-align:center}
+.ct{font-size:36px;font-weight:800;color:#c93b6b;margin:14px 0 8px}
+.cs{font-size:15px;color:#6e565e;margin-bottom:22px}
+.pi{width:100%;max-width:250px;padding:14px;border-radius:16px;border:2px solid #e5b7c6;background:#fff;font-size:20px;text-align:center;margin-bottom:10px;font-weight:700;letter-spacing:3px}
+.er{color:#d93025;font-size:13px;min-height:18px;margin-bottom:10px;font-weight:600}
+.pb{width:100%;max-width:250px;padding:15px;border-radius:999px;border:none;background:#e85d8a;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.hd{background:#f5e6ea;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.lb{font-weight:700;font-size:15px;color:#3a2d31}
+.hr{display:flex;align-items:center;gap:10px}
+.cp{background:#fff5d6;border:1.5px solid #f0c95c;padding:5px 12px;border-radius:999px;font-weight:800;color:#8c6200;font-size:15px}
+.tb{background:#a8c7fa;color:#062e6f;border:none;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.tb.bk{background:#303136;color:#e3e3e3}
+.st{background:#f8ecef;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px;position:relative;min-height:320px}
+.bb{display:flex;flex-direction:column;gap:8px}
+.tx{background:rgba(255,255,255,.85);border:1.5px dashed #c8b6bc;border-radius:14px;padding:8px 12px}
+.tl{font-size:11px;color:#7a686e;font-weight:600}.tt{font-size:13px;color:#4a3d41;font-style:italic}
+.sx{background:#fff;border:1.5px solid #e57399;border-radius:14px;padding:10px 14px}
+.sl{font-size:11px;color:#d64576;font-weight:700}.sq{font-size:14px;color:#221a1d;font-weight:600}
+.pw{display:flex;flex-direction:column;align-items:center;margin:auto 0;position:relative}
+.ps{width:155px;height:155px;transition:transform .2s}.ps.bn{transform:scale(1.08)}
+.sh{width:110px;height:14px;background:rgba(180,120,140,.25);border-radius:50%;margin-top:-6px}
+.fd{position:absolute;top:10px;right:20px;font-weight:800;font-size:18px;opacity:0;transition:all .6s}
+.fd.show{opacity:1;transform:translateY(-24px)}
+.pn{background:#1e1f22;padding:16px;border-radius:20px 20px 0 0;margin-top:-12px}
+.ph{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.bg{width:100%;height:8px;background:#33353a;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.bf{height:100%;background:linear-gradient(90deg,#81c995,#4caf50);width:0%;transition:width .3s}
+.sr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sp{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ab{background:#2a2b30;border:1px solid #3c3e45;border-radius:14px;padding:11px 12px;color:#f1f3f4;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13px;font-weight:600;text-align:left}
+.ab.ds{opacity:.45}.ab.sc{background:#263244;border-color:#3d5273;grid-column:span 2;justify-content:center;color:#a8c7fa}
+.ap{color:#fdd663;font-weight:700;font-size:12px}
+.dw{display:none;background:#25262b;border:1px solid #3c3e45;border-radius:16px;padding:12px;margin-top:10px}.dw.op{display:block}
+.dh{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:700;color:#a8c7fa}
+.cb{flex:1;background:#4a4547;padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.pt{background:#fff;color:#d64576;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:10px;display:inline-block}
+.hz{position:relative;margin:16px 0;display:flex;justify-content:center;align-items:center}
+.hp{width:170px;height:48px;background:#262528;border-radius:999px;position:absolute}
+.hb{position:relative;z-index:2;background:none;border:none;cursor:pointer}.hb:active{transform:scale(.88)}
+.uc{width:100%;background:#242529;border-radius:20px;padding:16px}
+.ui{background:#2d2e33;border:1px solid #3c3e45;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ub{padding:7px 16px;border-radius:999px;border:none;font-weight:700;font-size:13px;cursor:pointer}
+.ub.by{background:#a8c7fa;color:#062e6f}.ub.lk{background:#383a40;color:#7e828a}.ub.ow{background:#243b2c;color:#81c995}
+.bbk{width:100%;margin-top:10px;padding:14px;border-radius:999px;border:none;background:#a8c7fa;color:#062e6f;font-size:15px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="s1" class="scr cov act">
+    <div id="p1"></div>
+    <div class="ct">Закрытый доступ</div>
+    <div class="cs">Введи секретный пароль</div>
+    <input type="text" inputmode="numeric" id="pin" class="pi" placeholder="12512">
+    <div id="perr" class="er"></div>
+    <button type="button" class="pb" onclick="chk()">Войти</button>
+  </div>
+  <div id="s2" class="scr cov">
+    <div id="p2"></div>
+    <div class="ct" style="font-size:42px">Свинка</div>
+    <div class="cs">Сможешь растопить её сердечко?</div>
+    <button type="button" class="pb" onclick="go('s3');upd()">Играть</button>
+  </div>
+  <div id="s3" class="scr">
+    <div class="hd">
+      <div class="lb" id="tl">Ур. 1/6</div>
+      <div class="hr">
+        <div class="cp">🪙 <span id="cc">25</span></div>
+        <button type="button" class="tb" onclick="go('s4');rclk()">Тапай</button>
+      </div>
+    </div>
+    <div class="st">
+      <div class="bb">
+        <div class="tx"><div class="tl">Мысли свинки</div><div class="tt" id="tt">Опять какой-то наглый тип припёрся...</div></div>
+        <div class="sx"><div class="sl">Свинка говорит</div><div class="sq" id="sq">Хрю! Чего уставился? Проваливай!</div></div>
+      </div>
+      <div class="pw"><div id="df" class="fd">+5</div><div id="p3"></div><div class="sh"></div></div>
+    </div>
+    <div class="pn">
+      <div class="ph"><span id="ml">Уровень 1 из 6</span><span><span id="sv">0</span> / 100</span></div>
+      <div class="bg"><div class="bf" id="bf"></div></div>
+      <div class="sr"><span style="font-size:13px;color:#9aa0a6">Статус отношений</span><span class="sp" id="sb">Агрессия</span></div>
+      <div class="ag" id="ag"></div>
+      <div class="dw" id="fdw"><div class="dh"><span>Угощение</span><button type="button" onclick="tgl()" style="background:none;border:none;color:#9aa0a6">✕</button></div><div class="ag" id="fg"></div></div>
+      <div class="dw" id="odw"><div class="dh"><span>Гардероб</span><button type="button" onclick="tgl()" style="background:none;border:none;color:#9aa0a6">✕</button></div><div class="ag" id="og"></div></div>
+    </div>
+  </div>
+  <div id="s4" class="scr">
+    <div class="hd">
+      <div class="lb" id="cl">Ур. 1/6</div>
+      <div class="hr"><div class="cp">🪙 <span id="cco">25</span></div><button type="button" class="tb bk" onclick="go('s3');upd()">Назад</button></div>
+    </div>
+    <div class="cb">
+      <div style="text-align:center"><div class="pt">Кликер монет</div><div style="font-size:22px;font-weight:800">Тапай по сердечку!</div><div style="font-size:13px;color:#d1c7ca">За тык: <span id="ptp" style="color:#f6ad55;font-weight:700">+1 мон.</span></div></div>
+      <div class="hz"><div class="hp"></div><button type="button" class="hb" onclick="st.c+=st.tp;rclk()"><svg width="110" height="100" viewBox="0 0 110 100"><path d="M55 92C55 92 10 62 10 32 10 16 22 6 36 6c9 0 16 5 19 12 3-7 10-12 19-12 14 0 26 10 26 26 0 30-45 60-45 60Z" fill="#e92c54"/></svg></button></div>
+      <div class="uc"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:12px"><span>Улучшения тыка</span><span id="ul" style="color:#9aa0a6">Уровень 0/3</span></div><div id="uls"></div><button type="button" class="bbk" onclick="go('s3');upd()">Вернуться к свинке</button></div>
+    </div>
+  </div>
+  <div id="s5" class="scr cov">
+    <div id="p4"></div>
+    <div style="font-size:25px;font-weight:800;color:#ad1457;margin:18px 0 10px">Поздравляю, вы прошли игру и завоевали свинку!</div>
+    <div class="cs">Теперь она обожает тебя всем сердцем.</div>
+    <button type="button" class="pb" onclick="rst()">Сыграть ещё раз</button>
+  </div>
+</div>
+<script>
+const PASS="12512";let st={l:1,s:0,c:25,tp:1,ul:0,o:"none"};
+const LV={
+1:{n:"Агрессия",bg:"#3b2428",cl:"#f28b82",br:"#5c333a",t:"Опять наглый тип припёрся...",s:"Хрю! Чего уставился? Проваливай!",a:[{i:"ps",l:"Толкнуть",c:1,p:-6},{i:"in",l:"Обозвать",c:1,p:-5},{i:"ph",l:"Погладить по голове",c:5,p:4},{i:"cm",l:"Комплимент",c:10,p:6}]},
+2:{n:"Недоверие",bg:"#3d3122",cl:"#fdd663",br:"#614d33",t:"Хм, вроде не совсем безнадёжный...",s:"Ну и чего вернулся? Думаешь, растаю?",a:[{i:"ps",l:"Толкнуть",c:3,p:-8},{i:"in",l:"Обозвать",c:5,p:-7},{i:"ph",l:"Погладить по голове",c:20,p:4},{i:"cm",l:"Комплимент",c:35,p:6},{i:"pr",l:"Похвалить",c:60,p:7},{i:"pc",l:"Погладить по щеке",c:80,p:8}]},
+3:{n:"Друзья",bg:"#1f3833",cl:"#81c995",br:"#2f574f",t:"А с ним весело! Принесёт вкусняшку?",s:"Хрю-ха! Привет, дружище! Как дела?",a:[{i:"ps",l:"Толкнуть",c:10,p:-10},{i:"in",l:"Обозвать",c:15,p:-9},{i:"ph",l:"Погладить по голове",c:45,p:4},{i:"cm",l:"Комплимент",c:70,p:6},{i:"pr",l:"Похвалить",c:95,p:7},{i:"pc",l:"Погладить по щеке",c:120,p:8},{l:"🍎 Угостить едой",sp:"fdw"}]},
